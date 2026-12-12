@@ -13,11 +13,9 @@
   <img src="https://github.com/ricer77/wallpaper-setter/actions/workflows/ci.yml/badge.svg" />
 </p>
 
-<!-- Agrega una captura en docs/screenshot.png y descomenta:
 <p align="center">
   <img src="docs/screenshot.png" alt="wallpaper-setter — ventana principal" width="820" />
 </p>
--->
 
 <p align="center">
   <a href="#-español">Español</a> · <a href="#-english">English</a>
