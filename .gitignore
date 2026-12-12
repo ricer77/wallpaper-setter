@@ -1,0 +1,26 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# Compilación — los ejecutables se publican en GitHub Releases, no en el repo
+*.exe
+*.zip
+
+# Secretos y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+credentials*.json
+
+# Editores y sistema
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

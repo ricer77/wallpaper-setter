@@ -1,0 +1,45 @@
+[package]
+name = "wallpaper-setter"
+version = "0.2.0"
+edition = "2021"
+description = "App de escritorio para Windows que fija el fondo de pantalla por monitor, con vista previa y rotacion"
+authors = ["Cristóbal Delgado Solis <ricer77@users.noreply.github.com>"]
+license = "MIT"
+repository = "https://github.com/ricer77/wallpaper-setter"
+readme = "README.md"
+keywords = ["wallpaper", "windows", "multi-monitor", "desktop"]
+categories = ["gui"]
+
+[[bin]]
+name = "wallpaper"
+path = "src/main.rs"
+
+[dependencies]
+# GUI Win32 nativa (USER32/GDI): sin contexto OpenGL/DirectX, por lo que la
+# ventana siempre aparece y no depende de la tarjeta grafica. Los
+# backends graficos de egui fallaban en algunos equipos (OpenGL crasheaba; DirectX no
+# mostraba ventana).
+native-windows-gui = "1.0"
+winapi = { version = "0.3", features = [
+    "winuser",
+    "wingdi",
+    "windef",
+    "minwindef",
+    "dwmapi",
+    "uxtheme",
+    "libloaderapi",
+    "commctrl",
+] }
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Registry",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_Controls",
+] }
+
+[profile.release]
+strip = true
